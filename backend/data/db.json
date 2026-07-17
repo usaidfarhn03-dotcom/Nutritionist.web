@@ -1,0 +1,105 @@
+{
+  "users": [
+    {
+      "id": "HAOXddrcSkEygYEF8vP2b",
+      "username": "admin",
+      "passwordHash": "$2a$10$Xp4fLbmHv0oko2SiDdmH/OM9VIkmkxMWU8OhaGdpFdgBCyI.PQu0a",
+      "role": "admin",
+      "createdAt": "2026-07-17T20:18:01.041Z"
+    }
+  ],
+  "menuItems": [
+    {
+      "id": "MeqdxIDhIqw5EY6tO684O",
+      "name": "Golden Hour Stack",
+      "tag": "Griddle",
+      "badge": "Bestseller",
+      "description": "Buttermilk pancakes, brown-butter maple, toasted pecans.",
+      "price": 12.5,
+      "image": "https://images.unsplash.com/photo-1671522636384-abaa828ec275?auto=format&fit=crop&crop=entropy&w=900&q=82",
+      "active": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "z4Y_xYLM-hA-zy3iQ0jS7",
+      "name": "Western Skillet",
+      "tag": "Skillet",
+      "badge": "",
+      "description": "Crisped potatoes, peppers, cheddar, two eggs any style.",
+      "price": 13,
+      "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&crop=entropy&w=900&q=82",
+      "active": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "tuyw8KKp8jpu3FbLqGCOk",
+      "name": "Windy City Benny",
+      "tag": "Bennys",
+      "badge": "",
+      "description": "Griddled English muffin, smoked ham, deep-dish hollandaise.",
+      "price": 13.5,
+      "image": "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&crop=entropy&w=900&q=82",
+      "active": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "a737nGHMuRcJx5bKDmMEx",
+      "name": "Coconut Crunch Bowl",
+      "tag": "Bowls",
+      "badge": "",
+      "description": "Toasted coconut, seasonal fruit, house granola, honey drizzle.",
+      "price": 11,
+      "image": "https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&fit=crop&crop=entropy&w=900&q=82",
+      "active": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "Aqobcdd0hOTMVC9f2CE1n",
+      "name": "The All-American",
+      "tag": "Classics",
+      "badge": "",
+      "description": "Two eggs, applewood bacon, hash browns, toast — the one that started it all.",
+      "price": 12,
+      "image": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&crop=entropy&w=900&q=82",
+      "active": true,
+      "sortOrder": 5
+    },
+    {
+      "id": "G3lXM9dSEZILsfiHkORot",
+      "name": "Sunrise Smoothie Flight",
+      "tag": "Sips",
+      "badge": "",
+      "description": "Three small-batch blends — berry, mango-turmeric, green apple.",
+      "price": 9,
+      "image": "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&crop=entropy&w=900&q=82",
+      "active": true,
+      "sortOrder": 6
+    }
+  ],
+  "coupons": [
+    {
+      "id": "tiPxCE4MSPopGYBZZVCGn",
+      "code": "SUNRISE10",
+      "description": "10% off your order",
+      "type": "percent",
+      "value": 10,
+      "active": true,
+      "expiresAt": null,
+      "usageLimit": null,
+      "timesUsed": 0
+    }
+  ],
+  "settings": {
+    "heroEyebrow": "Breakfast & Brunch, Every Day",
+    "heroTitle": "Rise, shine, repeat.",
+    "heroSubtitle": "We take the comfort food you grew up loving and give it a wide-awake twist — served in a room that feels like sunshine, whatever the weather's doing outside.",
+    "heroImage": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85&fit=crop&crop=entropy",
+    "menuEyebrow": "The Menu",
+    "menuTitle": "Comfort food, reconsidered.",
+    "menuSubtitle": "Six plates that show off what we do best — familiar favorites, built from scratch, with one good idea added in.",
+    "locationsCount": "30+",
+    "orderUrl": "#"
+  },
+  "leads": [],
+  "newsletter": []
+}

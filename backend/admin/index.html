@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pür & Simple — Admin</title>
+<style>
+  :root{
+    --green:#227A4C; --green-dim:#3FA96A; --coral:#12A150; --ink:#0F2A1C; --ink-soft:#5C6B62;
+    --bg:#F5F8F6; --card:#FFFFFF; --line:#E1E9E4; --danger:#B4432E; --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink);}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  input, select, textarea{font-family:inherit;}
+
+  /* ---------- login ---------- */
+  #loginScreen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .login-card{background:var(--card); border-radius:var(--radius); padding:40px; width:100%; max-width:380px; box-shadow:0 20px 50px -20px rgba(15,42,28,0.25);}
+  .login-card h1{font-size:1.4rem; margin:0 0 4px;}
+  .login-card p{color:var(--ink-soft); font-size:0.9rem; margin:0 0 24px;}
+  .field{display:flex; flex-direction:column; gap:6px; margin-bottom:14px;}
+  .field label{font-size:0.82rem; font-weight:600; color:var(--ink-soft);}
+  .field input, .field select, .field textarea{padding:11px 14px; border:1px solid var(--line); border-radius:10px; font-size:0.95rem; background:#fff;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 20px; border-radius:999px; font-weight:600; font-size:0.9rem; border:none;}
+  .btn-primary{background:var(--green); color:#fff;}
+  .btn-primary:hover{background:var(--ink);}
+  .btn-outline{background:#fff; border:1px solid var(--line); color:var(--ink);}
+  .btn-danger{background:#fff; border:1px solid var(--danger); color:var(--danger);}
+  .btn-danger:hover{background:var(--danger); color:#fff;}
+  .btn-block{width:100%;}
+  .error-msg{color:var(--danger); font-size:0.85rem; min-height:20px; margin-top:4px;}
+  .ok-msg{color:var(--green); font-size:0.85rem; min-height:20px; margin-top:4px;}
+
+  /* ---------- app shell ---------- */
+  #app{display:none; min-height:100vh; grid-template-columns:230px 1fr;}
+  #app.is-visible{display:grid;}
+  aside{background:var(--ink); color:#fff; padding:24px 18px; display:flex; flex-direction:column; gap:4px;}
+  .brand{font-weight:700; font-size:1.1rem; margin-bottom:24px; display:flex; align-items:center; gap:8px;}
+  .brand .dot{width:10px; height:10px; border-radius:50%; background:var(--coral);}
+  .nav-item{padding:11px 14px; border-radius:10px; color:rgba(255,255,255,0.75); font-size:0.92rem; cursor:pointer; display:flex; align-items:center; gap:10px;}
+  .nav-item:hover{background:rgba(255,255,255,0.06); color:#fff;}
+  .nav-item.active{background:var(--green); color:#fff;}
+  .nav-spacer{flex:1;}
+  .logout-btn{background:none; border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.8); padding:10px; border-radius:10px; font-size:0.85rem;}
+
+  main{padding:32px clamp(20px,4vw,48px); max-width:1100px;}
+  .page{display:none;}
+  .page.active{display:block;}
+  .page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap;}
+  .page-head h2{margin:0 0 4px; font-size:1.5rem;}
+  .page-head p{margin:0; color:var(--ink-soft); font-size:0.9rem;}
+
+  .card{background:var(--card); border-radius:var(--radius); border:1px solid var(--line); padding:20px; margin-bottom:16px;}
+  table{width:100%; border-collapse:collapse;}
+  th, td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); font-size:0.88rem; vertical-align:middle;}
+  th{color:var(--ink-soft); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em;}
+  tr:last-child td{border-bottom:none;}
+  .thumb{width:52px; height:52px; border-radius:10px; object-fit:cover; background:#eee;}
+  .tag-pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.72rem; font-weight:600;}
+  .tag-active{background:#E3F3E9; color:var(--green);}
+  .tag-inactive{background:#F3E3E3; color:var(--danger);}
+  .row-actions{display:flex; gap:8px;}
+  .row-actions button{padding:6px 12px; font-size:0.8rem; border-radius:8px;}
+  .icon-btn{background:none; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:0.8rem;}
+
+  .modal-overlay{position:fixed; inset:0; background:rgba(15,42,28,0.45); display:none; align-items:center; justify-content:center; padding:20px; z-index:50;}
+  .modal-overlay.is-visible{display:flex;}
+  .modal{background:#fff; border-radius:var(--radius); padding:28px; width:100%; max-width:480px; max-height:88vh; overflow:auto;}
+  .modal h3{margin-top:0;}
+  .modal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .modal-grid .field.full{grid-column:1/-1;}
+  .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:18px;}
+  .img-preview{width:100%; height:140px; object-fit:cover; border-radius:10px; background:#eee; margin-bottom:8px;}
+
+  .empty-state{color:var(--ink-soft); font-size:0.9rem; padding:24px; text-align:center;}
+  .toast{position:fixed; bottom:20px; right:20px; background:var(--ink); color:#fff; padding:12px 18px; border-radius:10px; font-size:0.88rem; opacity:0; transform:translateY(10px); transition:all .25s; pointer-events:none; z-index:100;}
+  .toast.is-visible{opacity:1; transform:translateY(0);}
+  .toast.is-error{background:var(--danger);}
+  .switch{position:relative; display:inline-block; width:38px; height:22px;}
+  .switch input{opacity:0; width:0; height:0;}
+  .slider{position:absolute; inset:0; background:#ccc; border-radius:999px; transition:.2s; cursor:pointer;}
+  .slider::before{content:""; position:absolute; width:16px; height:16px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s;}
+  input:checked + .slider{background:var(--green);}
+  input:checked + .slider::before{transform:translateX(16px);}
+  small.hint{color:var(--ink-soft); font-size:0.78rem;}
+  @media (max-width:760px){
+    #app.is-visible{grid-template-columns:1fr;}
+    aside{flex-direction:row; overflow-x:auto; padding:14px;}
+    .brand{display:none;}
+    .nav-spacer{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Pür &amp; Simple</h1>
+    <p>Admin portal — sign in to manage your site.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      <div class="error-msg" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app">
+  <aside>
+    <div class="brand"><span class="dot"></span> Pür &amp; Simple</div>
+    <div class="nav-item active" data-page="menu">🍳 Menu</div>
+    <div class="nav-item" data-page="coupons">🏷️ Coupons</div>
+    <div class="nav-item" data-page="settings">🎨 Site Content</div>
+    <div class="nav-item" data-page="leads">📥 Leads</div>
+    <div class="nav-item" data-page="newsletter">✉️ Newsletter</div>
+    <div class="nav-item" data-page="account">🔒 Account</div>
+    <div class="nav-spacer"></div>
+    <button class="logout-btn" id="logoutBtn">Log out</button>
+  </aside>
+
+  <main>
+    <!-- ---- MENU PAGE ---- -->
+    <section class="page active" id="page-menu">
+      <div class="page-head">
+        <div>
+          <h2>Menu Items</h2>
+          <p>Add dishes, swap photos, rename items, and control what's live on the site.</p>
+        </div>
+        <button class="btn btn-primary" id="addMenuBtn">+ Add Menu Item</button>
+      </div>
+      <div class="card">
+        <table id="menuTable">
+          <thead><tr><th>Photo</th><th>Name</th><th>Tag</th><th>Price</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty-state" id="menuEmpty" style="display:none;">No menu items yet — add your first dish.</div>
+      </div>
+    </section>
+
+    <!-- ---- COUPONS PAGE ---- -->
+    <section class="page" id="page-coupons">
+      <div class="page-head">
+        <div>
+          <h2>Discount Coupons</h2>
+          <p>Create codes customers can enter on the site's menu section.</p>
+        </div>
+        <button class="btn btn-primary" id="addCouponBtn">+ Add Coupon</button>
+      </div>
+      <div class="card">
+        <table id="couponTable">
+          <thead><tr><th>Code</th><th>Discount</th><th>Expires</th><th>Uses</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty-state" id="couponEmpty" style="display:none;">No coupons yet — create one to offer a discount.</div>
+      </div>
+    </section>
+
+    <!-- ---- SETTINGS PAGE ---- -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <div>
+          <h2>Site Content</h2>
+          <p>Edit the headline text and hero photo shown on the homepage.</p>
+        </div>
+      </div>
+      <div class="card">
+        <form id="settingsForm">
+          <div class="modal-grid">
+            <div class="field full"><label>Hero eyebrow text</label><input type="text" id="s_heroEyebrow"></div>
+            <div class="field full"><label>Hero headline</label><input type="text" id="s_heroTitle"></div>
+            <div class="field full"><label>Hero subtitle</label><textarea id="s_heroSubtitle" rows="3"></textarea></div>
+            <div class="field full"><label>Hero image URL</label><input type="text" id="s_heroImage"></div>
+            <div class="field full"><label>Menu eyebrow text</label><input type="text" id="s_menuEyebrow"></div>
+            <div class="field full"><label>Menu headline</label><input type="text" id="s_menuTitle"></div>
+            <div class="field full"><label>Menu subtitle</label><textarea id="s_menuSubtitle" rows="2"></textarea></div>
+            <div class="field full"><label>"Order Online" link URL</label><input type="text" id="s_orderUrl"></div>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+          <div class="ok-msg" id="settingsMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ---- LEADS PAGE ---- -->
+    <section class="page" id="page-leads">
+      <div class="page-head">
+        <div>
+          <h2>Leads</h2>
+          <p>Careers, franchise, and gift card inquiries submitted from the site.</p>
+        </div>
+      </div>
+      <div class="card">
+        <table id="leadsTable">
+          <thead><tr><th>Type</th><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty-state" id="leadsEmpty" style="display:none;">No leads yet.</div>
+      </div>
+    </section>
+
+    <!-- ---- NEWSLETTER PAGE ---- -->
+    <section class="page" id="page-newsletter">
+      <div class="page-head">
+        <div>
+          <h2>Newsletter Subscribers</h2>
+          <p>Everyone who signed up from the homepage form.</p>
+        </div>
+      </div>
+      <div class="card">
+        <table id="newsletterTable">
+          <thead><tr><th>First Name</th><th>Email</th><th>State</th><th>Subscribed</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty-state" id="newsletterEmpty" style="display:none;">No subscribers yet.</div>
+      </div>
+    </section>
+
+    <!-- ---- ACCOUNT PAGE ---- -->
+    <section class="page" id="page-account">
+      <div class="page-head">
+        <div>
+          <h2>Account</h2>
+          <p>Change your admin password.</p>
+        </div>
+      </div>
+      <div class="card" style="max-width:420px;">
+        <form id="passwordForm">
+          <div class="field"><label>Current password</label><input type="password" id="pw_current" required></div>
+          <div class="field"><label>New password (min 8 characters)</label><input type="password" id="pw_new" required minlength="8"></div>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+          <div class="error-msg" id="pwMsg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MENU ITEM MODAL ============ -->
+<div class="modal-overlay" id="menuModalOverlay">
+  <div class="modal">
+    <h3 id="menuModalTitle">Add Menu Item</h3>
+    <form id="menuForm">
+      <input type="hidden" id="m_id">
+      <img class="img-preview" id="m_preview" src="" style="display:none;">
+      <div class="field full">
+        <label>Photo</label>
+        <input type="file" id="m_imageFile" accept="image/*">
+        <small class="hint">Or paste an image URL below instead of uploading.</small>
+        <input type="text" id="m_image" placeholder="https://…">
+      </div>
+      <div class="modal-grid">
+        <div class="field full"><label>Dish name</label><input type="text" id="m_name" required></div>
+        <div class="field"><label>Tag (e.g. Griddle)</label><input type="text" id="m_tag"></div>
+        <div class="field"><label>Badge (e.g. Bestseller)</label><input type="text" id="m_badge"></div>
+        <div class="field"><label>Price (USD)</label><input type="number" step="0.01" id="m_price"></div>
+        <div class="field"><label>Sort order</label><input type="number" id="m_sortOrder"></div>
+        <div class="field full"><label>Description</label><textarea id="m_description" rows="2"></textarea></div>
+        <div class="field"><label>Live on site</label><label class="switch"><input type="checkbox" id="m_active" checked><span class="slider"></span></label></div>
+      </div>
+      <div class="error-msg" id="menuFormMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="menuModalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ COUPON MODAL ============ -->
+<div class="modal-overlay" id="couponModalOverlay">
+  <div class="modal">
+    <h3 id="couponModalTitle">Add Coupon</h3>
+    <form id="couponForm">
+      <input type="hidden" id="c_id">
+      <div class="modal-grid">
+        <div class="field full"><label>Code</label><input type="text" id="c_code" placeholder="SUNRISE10" required></div>
+        <div class="field full"><label>Description</label><input type="text" id="c_description" placeholder="10% off your order"></div>
+        <div class="field"><label>Type</label>
+          <select id="c_type"><option value="percent">% Percent off</option><option value="fixed">$ Fixed amount off</option></select>
+        </div>
+        <div class="field"><label>Value</label><input type="number" step="0.01" id="c_value" required></div>
+        <div class="field"><label>Expires on</label><input type="date" id="c_expiresAt"></div>
+        <div class="field"><label>Usage limit</label><input type="number" id="c_usageLimit" placeholder="Unlimited"></div>
+        <div class="field"><label>Active</label><label class="switch"><input type="checkbox" id="c_active" checked><span class="slider"></span></label></div>
+      </div>
+      <div class="error-msg" id="couponFormMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="couponModalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
